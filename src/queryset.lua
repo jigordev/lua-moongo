@@ -134,7 +134,7 @@ function QuerySet:exists()
 end
 
 function QuerySet:aggregate(pipeline, options)
-    checkargs.check_arg("QuerySet:aggregate", "pipeline", { "string" }, pipeline)
+    checkargs.check_arg("QuerySet:aggregate", "pipeline", { "table" }, pipeline)
     checkargs.check_arg("QuerySet:aggregate", "options", { "table" }, options, true)
     local cursor = self.collection:aggregate(pipeline, options)
 
