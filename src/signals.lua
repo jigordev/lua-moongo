@@ -30,7 +30,7 @@ function Signal:emit(sender, ...)
     end
 end
 
-EventEmitter = class("EventEmitter")
+local EventEmitter = class("EventEmitter")
 
 function EventEmitter:initialize()
     self.events = {}
