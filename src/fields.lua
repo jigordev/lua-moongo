@@ -1,6 +1,7 @@
 local checkargs = require("checkargs")
 local class = require("middleclass")
 local utils = require("moongo.utils")
+local mongo = require("mongo")
 
 local fields = {}
 
@@ -195,9 +196,9 @@ function DateTimeField:validate(key, value)
         return false, error_message
     end
 
-    local now = os.date("%Y-%m-%d %H:%M:%S")
+    local now = os.time()
     if self.options.auto_now or (self.options.auto_now_add and not value) then
-        value = now
+        value = mongo.DateTime(now)
     end
 
     return true, value
@@ -380,6 +381,7 @@ fields.StringField = StringField
 fields.IntField = IntField
 fields.FloatField = FloatField
 fields.BooleanField = BooleanField
+fields.DateTimeField = DateTimeField
 fields.ListField = ListField
 fields.TableField = TableField
 fields.ReferenceField = ReferenceField
