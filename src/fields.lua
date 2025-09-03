@@ -251,14 +251,14 @@ function TableField:validate(key, value)
     end
 
     if self.options.schema then
-        for key, value in pairs(value) do
-            local schema_field = self.options.schema[key]
+        for tkey, tvalue in pairs(value) do
+            local schema_field = self.options.schema[tkey]
             if not schema_field then
                 return false,
                     utils.format_error("TableField:validate",
-                        "field " .. key .. " unknown field in table")
+                        "field " .. tkey .. " unknown field in table")
             end
-            if type(value) ~= schema_field.type then
+            if type(tvalue) ~= schema_field.type then
                 return false, "table does not match the schema"
             end
         end
