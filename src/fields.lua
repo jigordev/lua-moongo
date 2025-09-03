@@ -372,7 +372,7 @@ function ImageField:validate(key, value)
         return false, utils.format_error("ImageField:validate", "invalid image type: " .. file_type)
     end
 
-    return true, self.file
+    return true, self.gridfs:createFile(self.options)
 end
 
 fields.BaseField = BaseField
