@@ -166,8 +166,9 @@ function QuerySet:skip(skip)
     return self
 end
 
-function QuerySet:insert(...)
-    local result, error_message = self.collection:insertMany(...)
+function QuerySet:insert(documents)
+    checkargs.check_arg("QuerySet:insert", "documents", { "table" }, documents)
+    local result, error_message = self.collection:insertMany(documents)
     if not result then
         error(utils.format_error("QuerySet:insert", error_message))
     end
