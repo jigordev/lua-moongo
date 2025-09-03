@@ -43,6 +43,7 @@ function QuerySet:paginate(page_number, page_size)
     self.page_size = page_size
     self.options.skip = (self.current_page - 1) * self.page_size
     self.options.limit = self.page_size
+    return self
 end
 
 function QuerySet:get()
