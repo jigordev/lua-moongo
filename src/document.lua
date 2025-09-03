@@ -160,7 +160,7 @@ function Document.static:from_json(json_data)
     for name, value in pairs(document_data) do
         local field = self:get_field(name)
         if field then
-            local is_valid, error_message = field:validate(value)
+            local is_valid, error_message = field:validate(name, value)
             if not is_valid then
                 error(error_message)
             end
