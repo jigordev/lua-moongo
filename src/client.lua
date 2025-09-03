@@ -58,7 +58,7 @@ end
 function MongoClient:execute(command, options, prefs)
     checkargs.check_arg("MongoClient:execute", "command", { "table" }, command)
     checkargs.check_arg("MongoClient:execute", "options", { "table" }, options, true)
-    checkargs.check_arg("MongoClient:execute", "prefs", { "table" }, options, true)
+    checkargs.check_arg("MongoClient:execute", "prefs", { "table" }, prefs, true)
     return self.client:command(self.db_name, command, options, prefs)
 end
 
