@@ -334,7 +334,7 @@ local FileField = class("FileField", BaseField)
 function FileField:initialize(gridfs, options)
     checkargs.check_arg("FileField:new", "gridfs", { "table" }, gridfs)
     BaseField.initialize(self, options)
-    self.file = gridfs:createFile(self.options)
+    self.gridfs = gridfs
 end
 
 function FileField:validate(key, value)
@@ -348,11 +348,12 @@ function FileField:validate(key, value)
         return false, utils.format_error("FileField:validate", "field " .. key .. " must be a string (file content)")
     end
 
-    if not self.file:write(value) then
+    local file = self.gridfs:createFile(self.options)
+    if not file:write(value) then
         return false, utils.format_error("FileField:validate", "impossible to save file contents")
     end
 
-    return true, self.file
+    return true, file
 end
 
 local ImageField = class("ImageField", FileField)
