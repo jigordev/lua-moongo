@@ -110,7 +110,7 @@ function IntField:validate(key, value)
         return false, error_message
     end
 
-    if type(value) ~= "number" and math.floor(value) == value then
+    if type(value) ~= "number" or math.floor(value) ~= value then
         return false, utils.format_error("IntField:validate", "field " .. key .. " must be a integer")
     end
 
@@ -136,8 +136,8 @@ function FloatField:validate(key, value)
         return false, error_message
     end
 
-    if type(value) ~= "number" and math.floor(value) ~= value then
-        return false, utils.format_error("FloatField:validate", "field " .. key .. " must be a flot")
+    if type(value) ~= "number" or math.floor(value) ~= value then
+        return false, utils.format_error("FloatField:validate", "field " .. key .. " must be a float")
     end
 
     if self.options.max_value and value > self.options.max_value then
@@ -150,7 +150,7 @@ function FloatField:validate(key, value)
             utils.format_error("FloatField:validate", "field " .. key .. " is less than minimum value")
     end
 
-    if self.options.precision and value ~= math.floor(value + self.options.precision) then
+    if self.options.precision and value ~= math.floor(value * 10^self.options.precision) / 10^self.options.precision then
         return false,
             utils.format_error("FloatField:validate",
                 "field " .. key .. " does not meet precision requirement")
@@ -297,7 +297,7 @@ function ReferenceField:validate(key, value)
     return true, value._id
 end
 
-local EmbeddedDocumentField = class("EmbbededDocumentField", BaseField)
+local EmbeddedDocumentField = class("EmbeddedDocumentField", BaseField)
 
 function EmbeddedDocumentField:initialize(embedded, options)
     checkargs.check_arg("EmbeddedDocumentField:new", "embedded", { "table" }, embedded)
